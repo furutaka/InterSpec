@@ -295,7 +295,6 @@ if( BUILD_AS_WX_WIDGETS_APP )
   # Think by default sub-modules are also retrieved - but not tested yet
   FetchContent_Declare( wxWidgets
     GIT_REPOSITORY https://github.com/wxWidgets/wxWidgets.git
-    GIT_TAG        97e99707c5d2271a70cb686720b48dbf34ced496 # release-3.2.1
     GIT_SHALLOW    ON
     # GIT_PROGRESS TRUE # Also need FETCHCONTENT_QUIET 
   )
