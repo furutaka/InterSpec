@@ -289,6 +289,9 @@ if( BUILD_AS_WX_WIDGETS_APP )
     set(wxBUILD_USE_STATIC_RUNTIME ON CACHE BOOL "")
   endif(WIN32)
 
+  set(wxBUILD_INSTALL OFF CACHE BOOL "" FORCE)
+  set(wxUSE_ZLIB "sys" CACHE STRING "" FORCE)  # for wxbase and wxcore
+
   # Think by default sub-modules are also retrieved - but not tested yet
   FetchContent_Declare( wxWidgets
     GIT_REPOSITORY https://github.com/wxWidgets/wxWidgets.git
@@ -297,11 +300,7 @@ if( BUILD_AS_WX_WIDGETS_APP )
     # GIT_PROGRESS TRUE # Also need FETCHCONTENT_QUIET 
   )
 
-  FetchContent_GetProperties(wxWidgets)
-  if(NOT wxWidgets_POPULATED)
-    FetchContent_Populate(wxWidgets)
-    add_subdirectory(${wxWidgets_SOURCE_DIR} ${wxWidgets_BINARY_DIR} EXCLUDE_FROM_ALL)
-  endif(NOT wxWidgets_POPULATED)
+  FetchContent_MakeAvailable(wxWidgets) # Use the newer pattern.
 
   # write_file( "${wxWidgets_BINARY_DIR}/cmake_install.cmake" "# This is a dummy patch file the InterSpec build put in" )
 endif( BUILD_AS_WX_WIDGETS_APP )
