@@ -207,7 +207,7 @@ if( USE_BATCH_CLI_TOOLS )
 endif( USE_BATCH_CLI_TOOLS )
 
 if( InterSpec_FETCH_DEPENDENCIES )
-  target_link_libraries(${PROJECT_NAME} PUBLIC wx::core wx::base wx::webview wx::stc ${wxWidgets_LIBRARIES} )
+  target_link_libraries(${PROJECT_NAME} PUBLIC wx::core wx::base wx::webview wx::stc wx::net ${wxWidgets_LIBRARIES} )
 else( InterSpec_FETCH_DEPENDENCIES )
   # Not sure what wxWidgets_USE_FILE actually buys us 
   include( ${wxWidgets_USE_FILE} )
