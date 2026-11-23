@@ -41,6 +41,7 @@ target_include_directories( muparserx PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE
 
 
 #link with lib math when found
+SET(CMAKE_FIND_LIBRARY_SUFFIXES .so .dylib) # force shared lib. for -fPIC
 find_library(
     M_LIBRARY NAMES m
     PATHS /usr/lib /usr/lib64
